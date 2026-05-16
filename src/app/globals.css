@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
+/* =========================================================
+   AURA FINANCE — Design Tokens
+   ========================================================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Canvas */
+  --bg: #0b0d12;
+  --bg-elev: #12151c;
+  --bg-elev-2: #171a22;
+  --bg-sidebar: #0f1218;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --foreground: #f5f6f8;
+  --foreground-muted: #9ba1ad;
+  --foreground-dim: #6b7280;
+
+  /* Brand — Aura orange */
+  --primary: #f59e0b;
+  --primary-2: #fb923c;
+  --primary-soft: rgba(245, 158, 11, 0.12);
+
+  /* Asset gradients */
+  --grad-btc-from: #f97316;
+  --grad-btc-to: #fbbf24;
+  --grad-eth-from: #3b82f6;
+  --grad-eth-to: #8b5cf6;
+  --grad-sol-from: #14b8a6;
+  --grad-sol-to: #22d3ee;
+
+  /* Chart stops */
+  --chart-1: #f59e0b;
+  --chart-2: #ec4899;
+  --chart-3: #22c55e;
+
+  /* Semantic */
+  --positive: #22c55e;
+  --negative: #f87171;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--bg);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--foreground-muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-2: var(--primary-2);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono-num);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
+  background: var(--bg);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================================================
+   Utilities
+   ========================================================= */
+@layer utilities {
+  .aura-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)),
+      var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+      0 1px 0 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .gradient-orange {
+    background-image: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+  }
+
+  .gradient-text {
+    background-image: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-text-tri {
+    background-image: linear-gradient(90deg, #f59e0b 0%, #ec4899 50%, #22c55e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ring-gradient {
+    background: conic-gradient(from 200deg, #f59e0b, #ec4899, #22c55e, #f59e0b);
+  }
+
+  .grid-bg {
+    background-image:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(245, 158, 11, 0.15), transparent 70%),
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: auto, 48px 48px, 48px 48px;
+    background-position: top center, center, center;
+  }
+
+  .glow-orange {
+    box-shadow: 0 20px 60px -20px rgba(245, 158, 11, 0.6);
+  }
+
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { scrollbar-width: none; }
+
+  .mono-num {
+    font-family: var(--font-mono-num), ui-monospace, "SF Mono", Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .text-positive { color: var(--positive); }
+  .text-negative { color: var(--negative); }
+  .text-muted { color: var(--foreground-muted); }
+  .text-dim { color: var(--foreground-dim); }
+  .bg-elev { background-color: var(--bg-elev); }
+  .bg-elev-2 { background-color: var(--bg-elev-2); }
+  .bg-sidebar { background-color: var(--bg-sidebar); }
+  .border-subtle { border-color: var(--border); }
+  .border-strong { border-color: var(--border-strong); }
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.35);
+  color: #fff;
+}
+
+:where(button, [role="button"], input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
 }
